@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Realtime Render</title>
+</head>
+<body>
+    <h2>Chat Realtime</h2>
+
+    <div id="chat" style="border:1px solid #ccc; width:300px; height:200px; overflow-y:auto; padding:10px; margin-bottom:10px"></div>
+
+    <input id="pesan" type="text" placeholder="Ketik pesan..." style="width:200px;">
+    <button onclick="kirim()">Kirim</button>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+
+        function kirim() {
+            let teks = document.getElementById("pesan").value;
+            if (teks.trim() === "") return;
+
+            socket.emit("pesan", teks);
+            document.getElementById("pesan").value = "";
+        }
+
+        socket.on("pesan", (data) => {
+            let box = document.getElementById("chat");
+            box.innerHTML += "<div>" + data + "</div>";
+            box.scrollTop = box.scrollHeight;
+        });
+    </script>
+</body>
+</html>
